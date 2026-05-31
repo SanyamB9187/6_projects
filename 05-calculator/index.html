@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="calculator">
+
+    <!-- DISPLAY AREA -->
+    <div class="display">
+      <!-- Expression shows what was typed (e.g. "12 + 5") -->
+      <div id="expression" class="expression"></div>
+      <!-- Current shows the running value or result -->
+      <div id="current" class="current">0</div>
+    </div>
+
+    <!-- BUTTON GRID -->
+    <!-- data-type tells JS what kind of button this is -->
+    <!-- data-value tells JS the button's value -->
+    <div class="buttons">
+
+      <!-- Row 1 -->
+      <button class="btn btn-wide btn-secondary" data-type="clear">AC</button>
+      <button class="btn btn-secondary" data-type="toggleSign">+/-</button>
+      <button class="btn btn-secondary" data-type="percent">%</button>
+      <button class="btn btn-operator" data-type="operator" data-value="/">÷</button>
+
+      <!-- Row 2 -->
+      <button class="btn" data-type="digit" data-value="7">7</button>
+      <button class="btn" data-type="digit" data-value="8">8</button>
+      <button class="btn" data-type="digit" data-value="9">9</button>
+      <button class="btn btn-operator" data-type="operator" data-value="*">×</button>
+
+      <!-- Row 3 -->
+      <button class="btn" data-type="digit" data-value="4">4</button>
+      <button class="btn" data-type="digit" data-value="5">5</button>
+      <button class="btn" data-type="digit" data-value="6">6</button>
+      <button class="btn btn-operator" data-type="operator" data-value="-">−</button>
+
+      <!-- Row 4 -->
+      <button class="btn" data-type="digit" data-value="1">1</button>
+      <button class="btn" data-type="digit" data-value="2">2</button>
+      <button class="btn" data-type="digit" data-value="3">3</button>
+      <button class="btn btn-operator" data-type="operator" data-value="+">+</button>
+
+      <!-- Row 5 -->
+      <button class="btn btn-wide" data-type="digit" data-value="0">0</button>
+      <button class="btn" data-type="decimal">.</button>
+      <button class="btn btn-equals" data-type="equals">=</button>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

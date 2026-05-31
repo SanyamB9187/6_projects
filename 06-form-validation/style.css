@@ -1,0 +1,213 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f4ff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.card-header {
+  margin-bottom: 28px;
+}
+
+.card-header h1 {
+  font-size: 1.7rem;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+}
+
+.card-header p {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+/* ===== SUCCESS MESSAGE ===== */
+.success-msg {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #166534;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.hidden { display: none !important; }
+
+/* ===== FORM FIELD GROUP ===== */
+.field-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+/* ===== INPUTS ===== */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: #111;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #fff;
+}
+
+input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+}
+
+/* Valid field styling */
+input.valid {
+  border-color: #22c55e;
+}
+
+/* Invalid field styling */
+input.invalid {
+  border-color: #ef4444;
+}
+
+/* ===== INPUT WRAPPER (for password + toggle) ===== */
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper input {
+  padding-right: 48px; /* make room for toggle button */
+}
+
+.toggle-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 4px;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.toggle-btn:hover { opacity: 1; }
+
+/* ===== ERROR MESSAGES ===== */
+.field-error {
+  display: block;
+  color: #ef4444;
+  font-size: 0.8rem;
+  margin-top: 6px;
+  min-height: 18px;
+}
+
+/* ===== PASSWORD STRENGTH BAR ===== */
+.strength-bar {
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.3s, background-color 0.3s;
+}
+
+.strength-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Strength levels */
+.strength-fill.weak   { width: 25%; background: #ef4444; }
+.strength-fill.fair   { width: 50%; background: #f97316; }
+.strength-fill.good   { width: 75%; background: #eab308; }
+.strength-fill.strong { width: 100%; background: #22c55e; }
+
+.strength-label.weak   { color: #ef4444; }
+.strength-label.fair   { color: #f97316; }
+.strength-label.good   { color: #eab308; }
+.strength-label.strong { color: #22c55e; }
+
+/* ===== CHECKBOX GROUP ===== */
+.checkbox-group label {
+  font-weight: 400;
+}
+
+.checkbox-label {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #4f46e5;
+  flex-shrink: 0;
+}
+
+.checkbox-label a {
+  color: #4f46e5;
+  text-decoration: none;
+}
+
+.checkbox-label a:hover { text-decoration: underline; }
+
+/* ===== SUBMIT BUTTON ===== */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+
+.submit-btn:hover  { background: #4338ca; }
+.submit-btn:active { transform: scale(0.98); }
+
+.submit-btn:disabled {
+  background: #c7d2fe;
+  cursor: not-allowed;
+  transform: none;
+}

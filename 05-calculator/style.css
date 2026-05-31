@@ -1,0 +1,116 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #1a1a1a;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== CALCULATOR BODY ===== */
+.calculator {
+  background: #1c1c1e;
+  border-radius: 28px;
+  overflow: hidden;
+  width: 320px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+}
+
+/* ===== DISPLAY ===== */
+.display {
+  background: #1c1c1e;
+  padding: 20px 24px 12px;
+  text-align: right;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Expression line (e.g., "15 + 3 =") */
+.expression {
+  color: rgba(255,255,255,0.35);
+  font-size: 0.95rem;
+  min-height: 22px;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+
+/* Big number display */
+.current {
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: 1;
+  word-break: break-all;
+  transition: font-size 0.1s;
+}
+
+/* Shrink font for long numbers */
+.current.small { font-size: 2rem; }
+.current.xsmall { font-size: 1.4rem; }
+
+/* ===== BUTTON GRID ===== */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #3a3a3c; /* Gap color between buttons */
+}
+
+/* ===== BASE BUTTON ===== */
+.btn {
+  background: #333335;
+  color: #fff;
+  border: none;
+  font-size: 1.4rem;
+  font-weight: 400;
+  padding: 0;
+  height: 76px;
+  cursor: pointer;
+  transition: background 0.1s, transform 0.05s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:active {
+  transform: scale(0.94);
+  background: #555557;
+}
+
+/* Wide button (spans 2 columns — the "0" key) */
+.btn-wide {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 28px;
+}
+
+/* Secondary buttons (AC, +/-, %) */
+.btn-secondary {
+  background: #636366;
+  color: #fff;
+  font-size: 1.1rem;
+}
+.btn-secondary:active { background: #888; }
+
+/* Operator buttons (÷ × − +) */
+.btn-operator {
+  background: #ff9500;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 300;
+}
+.btn-operator:active   { background: #ffb143; }
+.btn-operator.selected { background: #fff; color: #ff9500; }
+
+/* Equals button */
+.btn-equals {
+  background: #ff9500;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 300;
+}
+.btn-equals:active { background: #ffb143; }

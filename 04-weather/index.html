@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🌤 Weather</h1>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar">
+      <input
+        type="text"
+        id="cityInput"
+        placeholder="Enter city name..."
+        autocomplete="off"
+      />
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <!-- ERROR MESSAGE (hidden until needed) -->
+    <div id="errorBox" class="error-box hidden">
+      <p id="errorText">City not found. Please try again.</p>
+    </div>
+
+    <!-- LOADING INDICATOR -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Fetching weather...</p>
+    </div>
+
+    <!-- WEATHER CARD (hidden until data loads) -->
+    <div id="weatherCard" class="weather-card hidden">
+
+      <div class="city-row">
+        <h2 id="cityName"></h2>
+        <span id="countryCode"></span>
+      </div>
+
+      <div class="main-temp">
+        <span id="weatherIcon" class="weather-icon"></span>
+        <span id="temperature"></span>
+      </div>
+
+      <p id="description" class="description"></p>
+
+      <!-- DETAILS GRID: humidity, wind, feels like, visibility -->
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Humidity</span>
+          <span id="humidity" class="detail-value"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Wind</span>
+          <span id="windSpeed" class="detail-value"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Feels Like</span>
+          <span id="feelsLike" class="detail-value"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Min / Max</span>
+          <span id="minMax" class="detail-value"></span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- API KEY NOTICE -->
+    <p class="api-notice">
+      Uses <strong>OpenWeatherMap</strong> API.
+      Set your key in <code>app.js</code> (free tier available).
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

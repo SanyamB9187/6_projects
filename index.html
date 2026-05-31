@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Frontend Interview Prep Kit</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .header { text-align: center; margin-bottom: 48px; }
+    .header h1 { font-size: 2.2rem; color: #a5b4fc; margin-bottom: 8px; }
+    .header p  { color: #64748b; font-size: 1rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, border-color 0.2s;
+      display: block;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #4f46e5; }
+    .card .num  { font-size: 2rem; margin-bottom: 10px; }
+    .card h2    { font-size: 1.1rem; color: #e2e8f0; margin-bottom: 8px; }
+    .card p     { font-size: 0.85rem; color: #64748b; line-height: 1.5; }
+    .badge {
+      display: inline-block;
+      background: rgba(79,70,229,0.2);
+      color: #a5b4fc;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎯 Helper Projects/Tools</h1>
+    <p>6 complete working projects with full explanations</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="01-todo/index.html">
+      <div class="num">📝</div>
+      <h2>1. To-Do List</h2>
+      <p>Add, delete, complete tasks. Filters, localStorage persistence, event delegation, state-driven rendering.</p>
+      <span class="badge">DOM · Arrays · localStorage</span>
+    </a>
+    <a class="card" href="02-notes/index.html">
+      <div class="num">📓</div>
+      <h2>2. Notes App</h2>
+      <p>Two-panel editor. Create, edit, delete notes. Search, debounced auto-save, Ctrl+S shortcut.</p>
+      <span class="badge">Debounce · CRUD · Search</span>
+    </a>
+    <a class="card" href="03-counter/index.html">
+      <div class="num">🔢</div>
+      <h2>3. Counter</h2>
+      <p>Increment/decrement/reset with variable step size, color-coded display, history log, keyboard support.</p>
+      <span class="badge">State · classList · Events</span>
+    </a>
+    <a class="card" href="04-weather/index.html">
+      <div class="num">🌤</div>
+      <h2>4. Weather App</h2>
+      <p>Fetch live weather via API. async/await, error handling, loading states, OpenWeatherMap integration.</p>
+      <span class="badge">fetch · async/await · API</span>
+    </a>
+    <a class="card" href="05-calculator/index.html">
+      <div class="num">🧮</div>
+      <h2>5. Calculator</h2>
+      <p>Full arithmetic, chained operations, keyboard support, floating-point fix, iOS-style design.</p>
+      <span class="badge">State Machine · switch · Math</span>
+    </a>
+    <a class="card" href="06-form-validation/index.html">
+      <div class="num">✅</div>
+      <h2>6. Form Validation</h2>
+      <p>Real-time field validation, regex patterns, password strength meter, accessible error messages.</p>
+      <span class="badge">Regex · Events · UX</span>
+    </a>
+  </div>
+</body>
+</html>

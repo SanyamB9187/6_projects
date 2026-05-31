@@ -1,0 +1,241 @@
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #1e1e2e;
+  height: 100vh;
+  display: flex;
+  align-items: stretch;
+}
+
+/* ===== APP LAYOUT (two columns) ===== */
+.app {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: #16213e;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #0f3460;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px;
+  border-bottom: 1px solid #0f3460;
+}
+
+.sidebar-header h2 {
+  color: #e0e0ff;
+  font-size: 1.1rem;
+}
+
+.sidebar-header button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background 0.2s;
+}
+
+.sidebar-header button:hover {
+  background: #4338ca;
+}
+
+/* ===== SEARCH INPUT ===== */
+.search {
+  margin: 12px;
+  padding: 8px 12px;
+  background: #0f3460;
+  border: 1px solid #1a1a3e;
+  border-radius: 6px;
+  color: #ccc;
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.search::placeholder { color: #666; }
+
+.search:focus {
+  border-color: #4f46e5;
+}
+
+/* ===== NOTES LIST ===== */
+#notesList {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.note-list-item {
+  padding: 14px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #0f3460;
+  transition: background 0.15s;
+}
+
+.note-list-item:hover {
+  background: #0f3460;
+}
+
+.note-list-item.active {
+  background: #4f46e5;
+}
+
+.note-list-item .item-title {
+  color: #e0e0ff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.note-list-item .item-preview {
+  color: #888;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-list-item .item-date {
+  color: #555;
+  font-size: 0.72rem;
+  margin-top: 4px;
+}
+
+.note-list-item.active .item-title,
+.note-list-item.active .item-preview {
+  color: rgba(255,255,255,0.9);
+}
+
+.empty-list {
+  color: #555;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 24px;
+}
+
+/* ===== MAIN EDITOR ===== */
+.editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #1e1e2e;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-size: 1rem;
+}
+
+/* ===== NOTE EDITOR ===== */
+.note-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.note-editor.hidden { display: none; }
+
+/* TOOLBAR */
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #2a2a4a;
+  flex-wrap: wrap;
+}
+
+.note-title-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #e0e0ff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  outline: none;
+  min-width: 0;
+}
+
+.note-title-input::placeholder { color: #444; }
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.toolbar-actions button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.toolbar-actions button:hover { opacity: 0.85; }
+
+#saveNoteBtn {
+  background: #4f46e5;
+  color: white;
+}
+
+#deleteNoteBtn.danger {
+  background: #e53e3e;
+  color: white;
+}
+
+/* TEXTAREA */
+#noteBody {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #ccc;
+  font-size: 1rem;
+  line-height: 1.7;
+  padding: 24px;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+}
+
+#noteBody::placeholder { color: #444; }
+
+/* SAVE STATUS */
+.save-status {
+  padding: 8px 24px;
+  font-size: 0.8rem;
+  color: #4ade80;
+  min-height: 28px;
+}

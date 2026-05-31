@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Counter App</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Counter</h1>
+
+    <!-- The number display — updated dynamically by JS -->
+    <div id="display" class="display">0</div>
+
+    <!-- Visual label showing the current state -->
+    <p id="stateLabel" class="state-label">Neutral</p>
+
+    <!-- CONTROL BUTTONS -->
+    <div class="controls">
+      <button id="decrementBtn" class="btn btn-red">−</button>
+      <button id="resetBtn"     class="btn btn-gray">Reset</button>
+      <button id="incrementBtn" class="btn btn-green">+</button>
+    </div>
+
+    <!-- Step size control: how much to add/subtract per click -->
+    <div class="step-control">
+      <label for="stepInput">Step size:</label>
+      <input
+        type="number"
+        id="stepInput"
+        value="1"
+        min="1"
+        max="100"
+      />
+    </div>
+
+    <!-- HISTORY: shows last 5 changes -->
+    <div class="history">
+      <h3>History</h3>
+      <ul id="historyList"></ul>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

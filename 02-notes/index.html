@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notes App</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR: list of all notes -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>📓 Notes</h2>
+        <button id="newNoteBtn" title="New Note">+</button>
+      </div>
+
+      <!-- Search input to filter notes -->
+      <input
+        type="text"
+        id="searchInput"
+        class="search"
+        placeholder="Search notes..."
+        autocomplete="off"
+      />
+
+      <!-- Dynamically rendered list of note titles -->
+      <ul id="notesList"></ul>
+    </aside>
+
+    <!-- EDITOR: where user reads/edits the selected note -->
+    <main class="editor">
+      <!-- Shown when no note is selected -->
+      <div id="emptyState" class="empty-state">
+        <p>Select a note or create a new one</p>
+      </div>
+
+      <!-- Shown when a note is active -->
+      <div id="noteEditor" class="note-editor hidden">
+        <div class="editor-toolbar">
+          <input
+            type="text"
+            id="noteTitle"
+            class="note-title-input"
+            placeholder="Note title..."
+          />
+          <div class="toolbar-actions">
+            <button id="saveNoteBtn">💾 Save</button>
+            <button id="deleteNoteBtn" class="danger">🗑 Delete</button>
+          </div>
+        </div>
+        <textarea
+          id="noteBody"
+          placeholder="Start writing your note..."
+        ></textarea>
+        <p id="saveStatus" class="save-status"></p>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form Validation</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="page">
+    <div class="card">
+
+      <div class="card-header">
+        <h1>Create Account</h1>
+        <p>Fill in the form below to sign up</p>
+      </div>
+
+      <!-- SUCCESS MESSAGE (hidden until form submits successfully) -->
+      <div id="successMsg" class="success-msg hidden">
+        ✅ Account created successfully! Welcome aboard.
+      </div>
+
+      <!-- THE FORM — note: we prevent default submit in JS -->
+      <form id="signupForm" novalidate>
+
+        <!-- FULL NAME -->
+        <div class="field-group" id="nameGroup">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="John Doe"
+            autocomplete="name"
+          />
+          <span class="field-error" id="nameError"></span>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="field-group" id="emailGroup">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="john@example.com"
+            autocomplete="email"
+          />
+          <span class="field-error" id="emailError"></span>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="field-group" id="passwordGroup">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="password"
+              placeholder="Min 8 chars, 1 number, 1 uppercase"
+              autocomplete="new-password"
+            />
+            <!-- Toggle password visibility -->
+            <button type="button" id="togglePassword" class="toggle-btn">👁</button>
+          </div>
+          <span class="field-error" id="passwordError"></span>
+
+          <!-- PASSWORD STRENGTH INDICATOR -->
+          <div class="strength-bar">
+            <div id="strengthFill" class="strength-fill"></div>
+          </div>
+          <span id="strengthLabel" class="strength-label"></span>
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="field-group" id="confirmGroup">
+          <label for="confirm">Confirm Password</label>
+          <input
+            type="password"
+            id="confirm"
+            placeholder="Re-enter your password"
+            autocomplete="new-password"
+          />
+          <span class="field-error" id="confirmError"></span>
+        </div>
+
+        <!-- TERMS CHECKBOX -->
+        <div class="field-group checkbox-group" id="termsGroup">
+          <label class="checkbox-label">
+            <input type="checkbox" id="terms"/>
+            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+          </label>
+          <span class="field-error" id="termsError"></span>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          Create Account
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
